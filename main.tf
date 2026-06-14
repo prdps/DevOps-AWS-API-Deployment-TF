@@ -1,7 +1,7 @@
 provider "aws" {
   region = "ap-south-1"
-  access_key = "AKIARG..........."
-  secret_key = "............"
+  access_key = "AKIARGYBUPBF7YYNY4MS"
+  secret_key = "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"
 }
 
 #########################
@@ -236,7 +236,7 @@ resource "aws_instance" "jenkins" {
     aws_security_group.sg_jenkins.id
   ]
 
-  user_data = file("jenkins-k8s.sh")
+  user_data = file("jenkins&k8s.sh")
 
   tags = {
     Name = "jenkins-server"
