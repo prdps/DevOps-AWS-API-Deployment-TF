@@ -1,14 +1,10 @@
--- -----------------------------------------------------
--- Schema fullstack
--- -----------------------------------------------------
+
 DROP SCHEMA IF EXISTS `pradeep_ecomm`;
 
 CREATE SCHEMA `pradeep_ecomm`;
 USE `pradeep_ecomm` ;
 
--- -----------------------------------------------------
--- Table `fullstack`.`product_category`
--- -----------------------------------------------------
+
 CREATE TABLE IF NOT EXISTS `pradeep_ecomm`.`product_category` (
   `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
   `category_name` VARCHAR(255) NULL DEFAULT NULL,
@@ -16,9 +12,6 @@ CREATE TABLE IF NOT EXISTS `pradeep_ecomm`.`product_category` (
 ENGINE=InnoDB
 AUTO_INCREMENT = 1;
 
--- -----------------------------------------------------
--- Table `fullstack`.`product`
--- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `pradeep_ecomm`.`product` (
   `id` BIGINT(20) NOT NULL AUTO_INCREMENT,
   `title` VARCHAR(255) DEFAULT NULL,
@@ -38,18 +31,14 @@ CREATE TABLE IF NOT EXISTS `pradeep_ecomm`.`product` (
 ENGINE=InnoDB
 AUTO_INCREMENT = 1;
 
--- -----------------------------------------------------
--- insert product categories
--- -----------------------------------------------------
+
 
 INSERT INTO product_category(category_name) VALUES ('Laptops');
 INSERT INTO product_category(category_name) VALUES ('Mobiles');
 INSERT INTO product_category(category_name) VALUES ('Shirts');
 INSERT INTO product_category(category_name) VALUES ('Beauty');
 
--- -----------------------------------------------------
--- insert products
--- -----------------------------------------------------
+
 
 
 INSERT INTO product (title, name, description, image_url, active, units_in_stock,
@@ -72,8 +61,6 @@ unit_price, category_id, date_created)
 VALUES ('LENOVO-LAPTOP-1003', 'Lenovo ThinkPad E14', 'Lenovo ThinkPad E14 AMD Ryzen 5',
 'assets/images/products/laptops/lenovo-laptop-1003.png',1,100,45.00,1, NOW());
 
----------------------------------------------------------------------------------------------------
-
 INSERT INTO product (title, name, description, image_url, active, units_in_stock,
 unit_price, category_id, date_created)
 VALUES ('Apple-IPhone-1000', 'Apple-Iphone', 'Apple iPhone 13 (128GB) - Green',
@@ -92,14 +79,9 @@ INSERT INTO product (title, name, description, image_url, active, units_in_stock
 VALUES ('POCO C65', 'POCO C65', 'POCO C65 (Pastel Green 4GB RAM 128GB Storage)',
 'assets/images/products/mobiles/poco-mobile-1003.png',1,100,49,2, NOW());
 
-------------------------------------------------------------------------------------------------------------
-
 INSERT INTO product (title, name, description, image_url, active, units_in_stock,
 unit_price, category_id, date_created)
 VALUES ('Mens Cotton Shirt', 'Mens Cotton Shirt', 'Amazon Brand - Symbol Mens Cotton Shirt','assets/images/products/clothes/shirt-1000.png',1,100,5,3, NOW());
-
----------------------------------------------------------------------------------------------------------------
-
 
 
 

@@ -1,5 +1,5 @@
 provider "aws" {
-  region = "ap-south-1"
+  region = "us-east-1"
   access_key = "AKIARGYBUPBF7YYNY4MS"
   secret_key = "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"
 }
@@ -36,7 +36,7 @@ resource "aws_internet_gateway" "igw" {
 resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.main.id
   cidr_block              = "10.0.1.0/24"
-  availability_zone       = "ap-south-1a"
+  availability_zone       = "us-east-1a"
   map_public_ip_on_launch = true
 
   tags = {
@@ -51,7 +51,7 @@ resource "aws_subnet" "public" {
 resource "aws_subnet" "private1" {
   vpc_id            = aws_vpc.main.id
   cidr_block        = "10.0.2.0/24"
-  availability_zone = "ap-south-1a"
+  availability_zone = "us-east-1a"
 
   tags = {
     Name = "private-subnet-1"
@@ -61,7 +61,7 @@ resource "aws_subnet" "private1" {
 resource "aws_subnet" "private2" {
   vpc_id            = aws_vpc.main.id
   cidr_block        = "10.0.3.0/24"
-  availability_zone = "ap-south-1b"
+  availability_zone = "us-east-1b"
 
   tags = {
     Name = "private-subnet-2"
@@ -177,7 +177,7 @@ resource "aws_db_subnet_group" "db" {
 
 resource "aws_db_instance" "java_mysql_instance" {
 
-  identifier = "java-mysql-instance"
+  identifier = "mysqlinstance"
 
   engine         = "mysql"
   engine_version = "8.0"
@@ -185,12 +185,14 @@ resource "aws_db_instance" "java_mysql_instance" {
   instance_class = "db.t3.micro"
 
   allocated_storage = 20
+  storage_type      = "gp2"
 
-  db_name  = "appdb"
+  db_name  = "pradeep_ecomm"
   username = "admin"
-  password = "Password@123"
+  password = "Password#123"
 
   publicly_accessible = false
+  multi_az            = false
 
   db_subnet_group_name = aws_db_subnet_group.db.name
 
@@ -209,17 +211,17 @@ resource "aws_db_instance" "java_mysql_instance" {
 # Latest Ubuntu AMI
 #########################
 
-data "aws_ami" "ubuntu" {
+# data "aws_ami" "ubuntu" {
 
-  most_recent = true
+#   most_recent = true
 
-  owners = ["099720109477"]
+#   owners = ["099720109477"]
 
-  filter {
-    name   = "name"
-    values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
-  }
-}
+#   filter {
+#     name   = "name"
+#     values = ["ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*"]
+#   }
+# }
 
 #########################
 # Jenkins EC2
@@ -227,9 +229,9 @@ data "aws_ami" "ubuntu" {
 
 resource "aws_instance" "jenkins" {
 
-  ami           = data.aws_ami.ubuntu.id
-  instance_type = "t3.medium"
-
+  ami           = "ami-091138d0f0d41ff90"
+  instance_type = "t3.small"
+  key_name = "PradeepKeyPair2026"
   subnet_id = aws_subnet.public.id
 
   vpc_security_group_ids = [
